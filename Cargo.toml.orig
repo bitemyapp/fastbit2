@@ -1,0 +1,31 @@
+[package]
+name = "fastbit"
+version = "0.11.1"
+edition = "2024"
+authors = ["Max Zhang <yunxinyi@gmail.com>"]
+description = "A fast, efficient, and pure Rust bitset implementation for high-performance data indexing and analytics."
+license = "MIT"
+repository = "https://github.com/enterprise-search/fastbit"
+homepage = "https://github.com/enterprise-search/fastbit"
+documentation = "https://docs.rs/fastbit"
+readme = "README.md"
+keywords = ["bitset", "bitmap", "bitvec", "bitgrid", "bitview"]
+categories = ["data-structures", "algorithms"]
+exclude = [".github/", "examples/", "tests/", "target/", "benches/"]
+
+[dependencies]
+serde = { version = "1.0", optional = true, features = ["derive"] }
+
+[features]
+serde_support = ["serde"]
+
+[dev-dependencies]
+criterion = "0.6.0"
+
+[[bench]]
+name = "bitvec_benchmark"
+harness = false
+
+[[bench]]
+name = "bitfixed_benchmark"
+harness = false
